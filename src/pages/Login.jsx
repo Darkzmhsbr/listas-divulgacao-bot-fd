@@ -19,8 +19,27 @@ export default function Login() {
     try {
       await login(username, password)
       navigate('/dashboard')
-    } catch {
-      setError('Usuário ou senha inválidos')
+    } catch (err) {
+      // DIAGNÓSTICO TEMPORÁRIO: antes o catch era genérico e sempre
+      // mostrava "Usuário ou senha inválidos", mesmo quando o erro real
+      // era de rede/CORS/servidor fora do ar (status indefinido). Agora
+      // mostramos o motivo real para facilitar identificar o problema.
+      // Depois que o backend estiver 100% estável, pode voltar a
+      // simplificar esta mensagem se preferir.
+      if (!err.response) {
+        // Sem resposta do servidor: rede, CORS bloqueado, ou backend fora do ar
+        setError(
+          `Não foi possível conectar ao servidor (${err.message || 'erro de rede'}). ` +
+          'Verifique se o backend está online e se a URL da API está correta.'
+        )
+      } else if (err.response.status === 401) {
+        setError('Usuário ou senha inválidos')
+      } else {
+        setError(
+          `Erro do servidor (status ${err.response.status}): ` +
+          `${err.response.data?.detail || 'erro desconhecido'}`
+        )
+      }
     } finally {
       setLoading(false)
     }
