@@ -1,0 +1,256 @@
+/* ===== CARD ===== */
+.ui-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+/* ===== STATUS BADGE ===== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.success {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.status-badge.danger {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.status-badge.muted {
+  background: var(--bg-hover);
+  color: var(--text-muted);
+}
+
+.status-badge.warning {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+/* ===== BUTTON ===== */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  transition: all 0.15s ease;
+}
+
+.ui-btn.sm {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.ui-btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.ui-btn.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.ui-btn.secondary {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.ui-btn.secondary:hover:not(:disabled) {
+  background: var(--border);
+}
+
+.ui-btn.danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.ui-btn.danger:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.ui-btn.success {
+  background: var(--success);
+  color: #fff;
+}
+
+.ui-btn.success:hover:not(:disabled) {
+  background: #059669;
+}
+
+.ui-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== INPUT / SELECT ===== */
+.ui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ui-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ui-input {
+  padding: 10px 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: border-color 0.15s ease;
+}
+
+.ui-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+.ui-input.has-error {
+  border-color: var(--danger);
+}
+
+.ui-error {
+  font-size: 12px;
+  color: var(--danger);
+}
+
+/* ===== TOGGLE ===== */
+.ui-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ui-toggle input {
+  display: none;
+}
+
+.ui-toggle-slider {
+  width: 40px;
+  height: 22px;
+  background: var(--border);
+  border-radius: 11px;
+  position: relative;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ui-toggle-slider::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s ease;
+}
+
+.ui-toggle input:checked + .ui-toggle-slider {
+  background: var(--accent);
+}
+
+.ui-toggle input:checked + .ui-toggle-slider::after {
+  transform: translateX(18px);
+}
+
+.ui-toggle-label {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ===== TOAST ===== */
+.ui-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  z-index: 1000;
+  animation: toast-in 0.3s ease;
+}
+
+.ui-toast.success {
+  background: var(--success);
+  color: #fff;
+}
+
+.ui-toast.error {
+  background: var(--danger);
+  color: #fff;
+}
+
+.ui-toast.info {
+  background: var(--info);
+  color: #fff;
+}
+
+@keyframes toast-in {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== LOADING ===== */
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: var(--text-muted);
+  font-size: 16px;
+}

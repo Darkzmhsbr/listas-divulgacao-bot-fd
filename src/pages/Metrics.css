@@ -1,0 +1,84 @@
+.metrics-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.metrics-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.period-selector {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+
+.period-btn {
+  padding: 6px 14px;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.period-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.period-btn:hover:not(.active) {
+  background: var(--bg-hover);
+}
+
+.chart-container {
+  margin-top: 12px;
+}
+
+.metrics-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.metrics-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metrics-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.metrics-row:last-child {
+  border-bottom: none;
+}
+
+.metrics-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.metrics-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}

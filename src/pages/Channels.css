@@ -1,0 +1,114 @@
+.channels-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.channels-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.channels-toolbar > .ui-field {
+  flex: 1;
+  min-width: 200px;
+}
+
+.channels-toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.channel-form {
+  border-color: var(--accent);
+}
+
+.channel-form .form-row {
+  margin-bottom: 12px;
+}
+
+.channels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.channel-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.channel-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.channel-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.channel-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.channel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.channel-meta code {
+  background: var(--bg-hover);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.channel-link {
+  display: block;
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+.channel-error {
+  display: block;
+  font-size: 12px;
+  color: var(--danger);
+  margin-top: 4px;
+}
+
+.channel-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .channel-item {
+    flex-direction: column;
+  }
+
+  .channel-actions {
+    width: 100%;
+  }
+
+  .channels-toolbar {
+    flex-direction: column;
+  }
+
+  .channels-toolbar-actions {
+    width: 100%;
+  }
+}
