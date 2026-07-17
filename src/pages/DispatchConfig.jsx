@@ -3,6 +3,7 @@ import api from '../api'
 import { Card, Button, Input, Toggle, Toast } from '../components/UI'
 import { useToast } from '../hooks/useToast'
 import './FormPage.css'
+import './DispatchConfig.css'
 
 const DAYS_OPTIONS = [
   { value: 'mon', label: 'Seg' },
@@ -95,31 +96,31 @@ export default function DispatchConfig() {
 
       <Card>
         <h3 className="card-title">Modo de Disparo</h3>
-        <div className="form-group">
-          <div className="mode-selector">
-            <label className={`mode-option ${config.mode === 'broadcast' ? 'active' : ''}`}>
-              <input
-                type="radio"
-                value="broadcast"
-                checked={config.mode === 'broadcast'}
-                onChange={() => setConfig({ ...config, mode: 'broadcast' })}
-              />
-              <span className="mode-icon">📡</span>
-              <span className="mode-label">Broadcast</span>
-              <span className="mode-desc">Encaminha para todos os canais ativos</span>
-            </label>
-            <label className={`mode-option ${config.mode === 'single_channel' ? 'active' : ''}`}>
-              <input
-                type="radio"
-                value="single_channel"
-                checked={config.mode === 'single_channel'}
-                onChange={() => setConfig({ ...config, mode: 'single_channel' })}
-              />
-              <span className="mode-icon">🎯</span>
-              <span className="mode-label">Canal Oficial</span>
-              <span className="mode-desc">Encaminha apenas para um canal</span>
-            </label>
-          </div>
+        <div className="mode-selector">
+          <label className={`mode-option ${config.mode === 'broadcast' ? 'active' : ''}`}>
+            <input
+              type="radio"
+              value="broadcast"
+              checked={config.mode === 'broadcast'}
+              onChange={() => setConfig({ ...config, mode: 'broadcast' })}
+            />
+            <span className="mode-check">{config.mode === 'broadcast' ? '●' : '○'}</span>
+            <span className="mode-icon">📡</span>
+            <span className="mode-label">Broadcast</span>
+            <span className="mode-desc">Encaminha para todos os canais ativos</span>
+          </label>
+          <label className={`mode-option ${config.mode === 'single_channel' ? 'active' : ''}`}>
+            <input
+              type="radio"
+              value="single_channel"
+              checked={config.mode === 'single_channel'}
+              onChange={() => setConfig({ ...config, mode: 'single_channel' })}
+            />
+            <span className="mode-check">{config.mode === 'single_channel' ? '●' : '○'}</span>
+            <span className="mode-icon">🎯</span>
+            <span className="mode-label">Canal Oficial</span>
+            <span className="mode-desc">Encaminha apenas para um canal</span>
+          </label>
         </div>
 
         {config.mode === 'single_channel' && (
