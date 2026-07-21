@@ -1,0 +1,264 @@
+.rich-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.rich-label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted-foreground, #888);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.rich-toolbar {
+  display: flex;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border, #333);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  padding: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.rich-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted-foreground, #aaa);
+  padding: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  min-width: 32px;
+  height: 32px;
+}
+
+.rich-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #c333ff;
+  border-color: rgba(195, 51, 255, 0.2);
+}
+
+.rich-separator {
+  width: 1px;
+  height: 20px;
+  background: #444;
+  margin: 0 5px;
+}
+
+.rich-textarea {
+  background: var(--input-bg, #111);
+  border: 1px solid var(--card-border, #333);
+  border-top: 1px solid #2a2a2a; /* Separação sutil da toolbar */
+  border-radius: 0 0 8px 8px;
+  padding: 12px;
+  color: var(--foreground, #fff);
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+  width: 100%;
+  outline: none;
+}
+
+.rich-textarea:focus {
+  border-color: var(--primary, #c333ff);
+}
+
+.rich-helper {
+  font-size: 0.75rem;
+  color: #666;
+  text-align: right;
+  margin-top: 4px;
+}
+/* ✨ Aviso Premium - aparece em TODAS as páginas com RichInput */
+.rich-premium-notice {
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: rgba(245, 158, 11, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  color: #999;
+  line-height: 1.5;
+}
+
+.rich-premium-notice strong {
+  color: #f59e0b;
+}
+
+/* Estilização visual dentro do RichInput */
+.visual-editor b, .visual-editor strong { font-weight: bold; color: #fff; }
+.visual-editor i, .visual-editor em { font-style: italic; }
+.visual-editor u { text-decoration: underline; }
+.visual-editor s { text-decoration: line-through; opacity: 0.8; }
+.visual-editor a { color: #c333ff; text-decoration: underline; cursor: pointer; }
+
+/* 🔥 FIX DEFINITIVO DA CITAÇÃO (QUOTE) - SEM BURACOS */
+.visual-editor blockquote {
+  border-left: 3px solid #c333ff;
+  padding-left: 10px;
+  
+  /* MARGENS ZERO: Garante que não empurre o texto de baixo ou de cima */
+  margin: 0; 
+  padding-top: 2px;
+  padding-bottom: 2px;
+  
+  color: #ccc;
+  background: rgba(195, 51, 255, 0.05);
+  
+  /* Garante que o interior do blockquote também não tenha margens extras */
+  line-height: 1.4;
+}
+
+/* Força que o próximo elemento (texto solto ou p) cole no blockquote imediatamente */
+.visual-editor blockquote + * {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Mescla blockquotes seguidos sem divisórias */
+.visual-editor blockquote + blockquote {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/* Suaviza as bordas do grupo de citações sem estragar o layout */
+.visual-editor > blockquote:first-child,
+.visual-editor > :not(blockquote) + blockquote {
+  border-top-right-radius: 4px;
+}
+.visual-editor > blockquote:last-child,
+.visual-editor > blockquote:has(+ :not(blockquote)) {
+  border-bottom-right-radius: 4px;
+}
+
+/* Estilo do Código Mono */
+.visual-editor pre, .visual-editor code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9em;
+  color: #10b981;
+}
+
+/* Estilo do Spoiler simulado */
+.visual-editor .tg-spoiler {
+  background: rgba(255, 255, 255, 0.2);
+  color: transparent;
+  text-shadow: 0 0 8px rgba(255,255,255,0.7);
+  border-radius: 4px;
+  padding: 0 4px;
+  user-select: none;
+}
+
+/* ========================================= */
+/* 🤖 SMART EMOJI SUGGESTER (POP-UP) */
+/* ========================================= */
+.smart-emoji-popover {
+  position: absolute;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+  z-index: 100;
+  width: max-content;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Ajuste fino para não colar muito no cursor */
+  transform: translateY(5px);
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.95) translateY(-5px); }
+  100% { opacity: 1; transform: scale(1) translateY(5px); }
+}
+
+.sep-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.05);
+  border-bottom: 1px solid #333;
+  font-size: 0.75rem;
+  color: #aaa;
+  font-weight: 600;
+}
+
+.sep-header button {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.sep-header button:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.sep-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+/* Custom scrollbar para o pop-up */
+.sep-list::-webkit-scrollbar {
+  width: 4px;
+}
+.sep-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sep-list::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+
+.sep-emoji-btn {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.sep-emoji-btn:hover {
+  background: rgba(195, 51, 255, 0.15);
+  border-color: #c333ff;
+  transform: translateY(-2px);
+}
+
+.sep-emoji-btn img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  pointer-events: none;
+}

@@ -1,0 +1,576 @@
+/* =====================================================
+   MINI APP ELITE PRIME — Estilos independentes do painel
+   =====================================================
+
+   Não depende das CSS vars do index.css do painel — o Mini App
+   pode ser aberto sem passar pelo AuthProvider e queremos que
+   funcione até se essas vars não estiverem carregadas.
+*/
+
+.miniapp-root {
+  --mp-bg: #0a0a15;
+  --mp-bg-elev: #12142a;
+  --mp-bg-card: rgba(30, 33, 60, 0.6);
+  --mp-border: rgba(108, 92, 231, 0.15);
+  --mp-border-strong: rgba(108, 92, 231, 0.35);
+  --mp-text: #f0f0f5;
+  --mp-text-muted: #9ca3af;
+  --mp-text-dim: #6b7280;
+  --mp-accent: #a855f7;
+  --mp-accent-2: #ec4899;
+  --mp-accent-glow: rgba(168, 85, 247, 0.4);
+  --mp-success: #10b981;
+
+  min-height: 100vh;
+  background: var(--mp-bg);
+  color: var(--mp-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== AMBIENT GLOW ===== */
+
+.miniapp-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.miniapp-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+}
+
+.miniapp-glow--1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  left: -80px;
+  background: var(--mp-accent);
+  animation: mpFloat1 15s ease-in-out infinite;
+}
+
+.miniapp-glow--2 {
+  width: 350px;
+  height: 350px;
+  bottom: -120px;
+  right: -100px;
+  background: var(--mp-accent-2);
+  animation: mpFloat2 18s ease-in-out infinite;
+}
+
+@keyframes mpFloat1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, 40px); }
+}
+
+@keyframes mpFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-40px, -30px); }
+}
+
+/* ===== CONTAINER ===== */
+
+.miniapp-content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+/* ===== HERO ===== */
+
+.miniapp-hero {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: mpFadeUp 0.5s ease-out;
+}
+
+.miniapp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--mp-success);
+  margin-bottom: 18px;
+}
+
+.miniapp-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mp-success);
+  box-shadow: 0 0 8px var(--mp-success);
+  animation: mpPulse 2s ease-in-out infinite;
+}
+
+@keyframes mpPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.miniapp-title {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+
+.miniapp-title-accent {
+  background: linear-gradient(135deg, var(--mp-accent), var(--mp-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px var(--mp-accent-glow);
+}
+
+.miniapp-tagline {
+  font-size: 17px;
+  color: var(--mp-text-muted);
+  font-weight: 500;
+}
+
+/* ===== SEÇÕES ===== */
+
+.miniapp-section {
+  margin-bottom: 36px;
+  animation: mpFadeUp 0.6s ease-out both;
+}
+
+.miniapp-section:nth-child(2) { animation-delay: 0.05s; }
+.miniapp-section:nth-child(3) { animation-delay: 0.1s; }
+.miniapp-section:nth-child(4) { animation-delay: 0.15s; }
+.miniapp-section:nth-child(5) { animation-delay: 0.2s; }
+.miniapp-section:nth-child(6) { animation-delay: 0.25s; }
+
+.miniapp-h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: var(--mp-text);
+}
+
+.miniapp-h2-icon {
+  font-size: 26px;
+}
+
+.miniapp-lead {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--mp-text);
+  margin-bottom: 14px;
+}
+
+.miniapp-paragraph {
+  font-size: 15px;
+  color: var(--mp-text-muted);
+  margin-bottom: 14px;
+}
+
+.miniapp-paragraph strong {
+  color: var(--mp-text);
+  font-weight: 700;
+}
+
+.miniapp-paragraph.miniapp-emphasis {
+  color: var(--mp-text);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 12px 16px;
+  background: rgba(168, 85, 247, 0.08);
+  border-left: 3px solid var(--mp-accent);
+  border-radius: 0 8px 8px 0;
+  margin-top: 6px;
+}
+
+/* ===== STAT CARD (2,5M) ===== */
+
+.miniapp-stat-card {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(236, 72, 153, 0.1));
+  border: 1px solid var(--mp-border-strong);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  margin: 16px 0;
+  box-shadow: 0 8px 32px rgba(168, 85, 247, 0.15);
+}
+
+.miniapp-stat-value {
+  font-size: 48px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--mp-accent), var(--mp-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.miniapp-stat-label {
+  font-size: 14px;
+  color: var(--mp-text-muted);
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* ===== STEPS ===== */
+
+.miniapp-steps {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.miniapp-step {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--mp-bg-card);
+  border: 1px solid var(--mp-border);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.miniapp-step:hover {
+  border-color: var(--mp-border-strong);
+  transform: translateX(4px);
+}
+
+.miniapp-step-num {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--mp-accent), var(--mp-accent-2));
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px var(--mp-accent-glow);
+}
+
+.miniapp-step-body {
+  font-size: 15px;
+  color: var(--mp-text);
+  padding-top: 4px;
+}
+
+.miniapp-mention {
+  color: var(--mp-accent);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px dashed var(--mp-border-strong);
+  transition: color 0.2s ease;
+}
+
+.miniapp-mention:hover {
+  color: var(--mp-accent-2);
+}
+
+/* ===== CALLOUT ===== */
+
+.miniapp-callout {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.03));
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.miniapp-callout-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.miniapp-callout-body strong {
+  display: block;
+  font-size: 18px;
+  color: var(--mp-success);
+  margin-bottom: 6px;
+}
+
+.miniapp-callout-body p {
+  font-size: 14px;
+  color: var(--mp-text-muted);
+  line-height: 1.5;
+}
+
+/* ===== FEATURE LIST ===== */
+
+.miniapp-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.miniapp-feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  border: 1px solid var(--mp-border);
+  font-size: 14px;
+  color: var(--mp-text);
+}
+
+.miniapp-feature-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* ===== PLAYERS ===== */
+
+.miniapp-players {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.miniapp-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--mp-bg-card);
+  border: 1px solid var(--mp-border);
+  border-radius: 10px;
+  animation: mpFadeSlide 0.5s ease-out both;
+}
+
+.miniapp-player-tag {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--mp-text-muted);
+  flex-shrink: 0;
+}
+
+.miniapp-player-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.miniapp-player-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mp-text);
+  margin-bottom: 2px;
+}
+
+.miniapp-player-size {
+  font-size: 12px;
+  color: var(--mp-text-muted);
+}
+
+.miniapp-player-size strong {
+  color: var(--mp-text);
+}
+
+/* Color tints per player */
+.miniapp-player--purple { border-left: 3px solid #a855f7; }
+.miniapp-player--pink { border-left: 3px solid #ec4899; }
+.miniapp-player--blue { border-left: 3px solid #3b82f6; }
+.miniapp-player--green { border-left: 3px solid #10b981; }
+.miniapp-player--orange { border-left: 3px solid #f59e0b; }
+
+/* ===== CASCADE ===== */
+
+.miniapp-cascade {
+  margin: 20px 0;
+  padding: 18px;
+  background: rgba(168, 85, 247, 0.05);
+  border: 1px solid var(--mp-border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.miniapp-cascade-row {
+  font-size: 14px;
+  color: var(--mp-text);
+  text-align: center;
+  padding: 4px 8px;
+}
+
+.miniapp-cascade-row--last {
+  color: var(--mp-accent);
+  font-weight: 700;
+  font-style: italic;
+}
+
+.miniapp-cascade-arrow {
+  color: var(--mp-accent);
+  font-size: 18px;
+  opacity: 0.6;
+  line-height: 1;
+}
+
+/* ===== CLOSING ===== */
+
+.miniapp-closing {
+  margin-top: 40px;
+  padding: 32px 24px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(236, 72, 153, 0.08));
+  border: 1px solid var(--mp-border-strong);
+  border-radius: 20px;
+  text-align: center;
+  animation: mpFadeUp 0.6s ease-out both;
+  animation-delay: 0.3s;
+}
+
+.miniapp-closing-text {
+  font-size: 16px;
+  color: var(--mp-text-muted);
+  margin-bottom: 8px;
+}
+
+.miniapp-closing-text strong {
+  color: var(--mp-text);
+}
+
+.miniapp-closing-highlight {
+  font-size: 20px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--mp-accent), var(--mp-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.4;
+  margin-bottom: 24px;
+}
+
+.miniapp-cta {
+  display: inline-block;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--mp-accent), var(--mp-accent-2));
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px var(--mp-accent-glow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.miniapp-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px var(--mp-accent-glow);
+  color: #fff;
+}
+
+/* ===== FOOTER ===== */
+
+.miniapp-footer {
+  text-align: center;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--mp-border);
+  font-size: 12px;
+  color: var(--mp-text-dim);
+  letter-spacing: 0.3px;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes mpFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mpFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ===== MOBILE (viewport estreita do Telegram) ===== */
+
+@media (max-width: 480px) {
+  .miniapp-content {
+    padding: 24px 16px 40px;
+  }
+
+  .miniapp-title {
+    font-size: 36px;
+  }
+
+  .miniapp-h2 {
+    font-size: 20px;
+  }
+
+  .miniapp-stat-value {
+    font-size: 40px;
+  }
+
+  .miniapp-closing {
+    padding: 24px 18px;
+  }
+
+  .miniapp-closing-highlight {
+    font-size: 18px;
+  }
+
+  .miniapp-cta {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+}
+
+/* Suporte a "unsafe area" do notch em iPhones dentro do Telegram */
+@supports (padding: max(0px)) {
+  .miniapp-content {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+    padding-bottom: max(60px, env(safe-area-inset-bottom));
+  }
+}

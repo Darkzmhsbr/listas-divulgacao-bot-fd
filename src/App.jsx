@@ -11,6 +11,7 @@ import Channels from './pages/Channels'
 import DispatchConfig from './pages/DispatchConfig'
 import DispatchHistory from './pages/DispatchHistory'
 import Metrics from './pages/Metrics'
+import MiniAppInstrucoes from './pages/MiniAppInstrucoes'
 import './App.css'
 
 const TITLES = {
@@ -45,6 +46,13 @@ export default function App() {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<Login />} />
+          {/*
+            Rota PÚBLICA do Mini App do Telegram — abre via WebApp button
+            enviado pelo bot central. NÃO tem ProtectedRoute nem Layout
+            do painel: a página tem UI própria, mobile-first, pensada
+            para renderizar dentro do WebView do Telegram.
+          */}
+          <Route path="/mini-app/instrucoes" element={<MiniAppInstrucoes />} />
           <Route path="/dashboard" element={<ProtectedRoute><Layout><Dashboard /></Layout></ProtectedRoute>} />
           <Route path="/bot" element={<ProtectedRoute><Layout><BotConfig /></Layout></ProtectedRoute>} />
           <Route path="/source-channel" element={<ProtectedRoute><Layout><SourceChannel /></Layout></ProtectedRoute>} />
